@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>poop structures — smallest honest proof</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: #070807; color: #d8e6d0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 2rem 1rem 4rem;
+    background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgba(125,255,154,.025) 3px 4px);
+  }
+  main { width: min(46rem, 100%); }
+  h1 { font-size: 1.5rem; font-weight: normal; margin: 0 0 .25rem; color: #7dff9a;
+       text-shadow: 2px 0 #ff4fd8, -2px 0 #35e0e6; }
+  .sub { color: #8a9a84; margin: 0 0 1.25rem; font-size: .85rem; }
+  #editor {
+    width: 100%; min-height: 13rem; resize: vertical;
+    background: #0d100c; color: #e8f5df; border: 1px solid #2c3a28;
+    border-radius: 6px; padding: 1rem; font: inherit; font-size: 1rem;
+    line-height: 1.55; caret-color: #ff4fd8;
+  }
+  #editor:focus { outline: 1px solid #7dff9a; }
+  .row { display: flex; gap: 1rem; align-items: center; margin: 1rem 0 .5rem; flex-wrap: wrap; }
+  #play {
+    font: inherit; font-size: 1.05rem; cursor: pointer;
+    background: #7dff9a; color: #07130a; border: 0; border-radius: 6px;
+    padding: .6rem 1.6rem;
+  }
+  #play:hover { background: #a4ffb6; }
+  #status { color: #8a9a84; font-size: .85rem; }
+  #dots { display: flex; gap: .45rem; margin: .75rem 0; }
+  .dot { width: .65rem; height: .65rem; border-radius: 50%; background: #22301f; }
+  .dot.beat { background: #31452c; }
+  .dot.on { background: #ff4fd8; box-shadow: 0 0 8px #ff4fd8; }
+  #warning {
+    display: none; border: 1px solid #ff4fd8; color: #ffb3ec;
+    background: rgba(255,79,216,.08); border-radius: 6px;
+    padding: .6rem .9rem; margin: .75rem 0; font-size: .9rem;
+  }
+  #warning.show { display: block; }
+  .cheat { color: #8a9a84; font-size: .82rem; line-height: 1.7; margin-top: 1.5rem; }
+  .cheat code { color: #c9e8bb; }
+  .badge {
+    position: fixed; right: .8rem; bottom: .8rem; z-index: 10;
+    background: #ff4fd8; color: #16040f; font-size: .75rem;
+    padding: .25rem .6rem; border-radius: 999px; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>poop structures</h1>
+  <p class="sub">smallest honest proof · little chimpus loaded · edit while it plays, changes land on the bar</p>
+  <textarea id="editor" spellcheck="false" aria-label="song source"></textarea>
+  <div class="row">
+    <button id="play">▶ play</button>
+    <span id="status">stopped</span>
+  </div>
+  <div id="dots" aria-hidden="true"></div>
+  <div id="warning" role="alert"></div>
+  <div class="cheat">
+    grid cells: <code>0-9</code> velocity (0 softest, 9 max) · <code>o</code> hit ·
+    <code>a-h</code> repeats 2-9 (uppercase accents) · <code>&gt;</code> rush ·
+    <code>~</code> shuffle · <code>-</code> tie · <code>.</code> empty ·
+    row ends <code>ramp up/down</code><br>
+    bass: scale degrees <code>1 b3 5 1' 1:5</code>, <code>^</code>/<code>v</code> octave motion,
+    <code>bass voice saw distortion 0.4 porta 0.5 adsr pluck</code><br>
+    programmatic: <code>hat rotateBy: 2 thinEvery: 3 reverse</code> — try adding that line.
+    break something: last good keeps playing.
+  </div>
+</main>
+<div class="badge">preview</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
